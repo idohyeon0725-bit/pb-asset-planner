@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PB 고객 상담 준비 에이전트 현황판</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6770;
+    --line: #d8dee3;
+    --bg: #f5f7f9;
+    --card: #ffffff;
+    --accent: #0b6b5f;
+    --soft: #e8f2ef;
+    --blue: #1f5f8b;
+    --blue-soft: #e8f0f7;
+    --amber: #8a5a00;
+    --amber-soft: #fbf1df;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    padding: 32px 20px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    line-break: strict;
+  }
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 36px 40px 40px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    margin: 0;
+    padding: 14px 16px;
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    font-size: 17px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  .tabs {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fbfcfd;
+  }
+  .tabs-label {
+    margin: 2px 4px 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .tab {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tab:hover { background: #eef2f5; }
+  .tab[aria-selected="true"] {
+    background: var(--soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .tab:focus-visible {
+    outline: 3px solid #7fbdb2;
+    outline-offset: 2px;
+  }
+  .panel h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .task-line {
+    margin: 0;
+    font-size: 17px;
+  }
+  .task-line strong { color: var(--accent); }
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  thead th {
+    background: var(--soft);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    word-break: keep-all;
+    line-break: strict;
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .status {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .status.done {
+    color: var(--accent);
+    background: var(--soft);
+  }
+  .status.pending {
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+  .status.none {
+    color: var(--amber);
+    background: var(--amber-soft);
+  }
+  ul {
+    margin: 10px 0 0;
+    padding-left: 22px;
+  }
+  li { margin: 6px 0; }
+  a {
+    color: var(--accent);
+    text-underline-offset: 2px;
+  }
+  footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 760px) {
+    body { padding: 18px 12px 36px; }
+    .page { padding: 24px 18px 30px; }
+    h1 { font-size: 23px; }
+    .lead { font-size: 16px; }
+    .layout { grid-template-columns: 1fr; gap: 16px; }
+    .tabs { display: flex; gap: 4px; overflow-x: auto; }
+    .tabs-label { min-width: 100%; margin: 2px 0 6px; }
+    .tab { width: auto; margin: 0; white-space: nowrap; }
+    table { min-width: 560px; font-size: 14px; }
+    th, td { padding: 10px; }
+  }
+  @media (max-width: 420px) {
+    body { font-size: 15px; }
+  }
+a{overflow-wrap:anywhere} .quick{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.quick a{background:#153959;color:white;padding:11px 16px;border-radius:9px;text-decoration:none}li{margin-bottom:12px}td{word-break:keep-all;white-space:normal!important}</style>
+</head>
+<body>
+<div class="page">
+  <h1>PB 고객 상담 준비 에이전트 현황판</h1>
+  <p class="lead">PB 고객 상담 준비 에이전트의 지금과 목표, 일정, 막힌 점을 한 페이지에 모았습니다.</p>
+
+  <div class="layout">
+    <div class="tabs" role="tablist" aria-orientation="vertical" aria-label="현황판 항목">
+      <p class="tabs-label" id="tabs-label">항목</p>
+      <button class="tab" id="tab-1" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">1. 과제 한 줄</button>
+      <button class="tab" id="tab-2" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. 지금과 목표</button>
+      <button class="tab" id="tab-3" type="button" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. 로드맵</button>
+      <button class="tab" id="tab-4" type="button" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. 막힌 것과 도움이 필요한 것</button>
+      <button class="tab" id="tab-5" type="button" role="tab" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. 결과물 링크</button>
+      <button class="tab" id="tab-6" type="button" role="tab" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Day 4 평가</button>
+    </div>
+
+    <div class="panels">
+      <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+        <h2 id="item-1">1. 과제 한 줄</h2>
+        <p class="task-line"><strong>과제:</strong> PB가 고객의 큰 지출 일정을 반영해 자산 성장 곡선을 확인하고, 저축액과 지출 시기를 바꿔 목표 달성 확률을 비교하는 도구</p>
+        <p class="task-line"><strong>입력:</strong> 나이, 자산, 월급, 큰 지출 계획, 목적, 투자 성향</p>
+        <p><strong>Day 5 · 웹 배포 완료</strong>　발표와 시연에 쓸 네 화면의 접속을 확인했습니다.</p><div class="quick"><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/talk/intro.html">발표 소개</a><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/app/">앱 실행</a><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/eval/score.html">검증 결과</a><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/talk/roadmap.html">로드맵</a></div><p>가상 고객 10명 중 9명은 월 저축액을 50만 원 늘리자 목표 달성 확률이 올랐습니다. H 고객은 두 조건 모두 0%여서 지출 계획을 다시 검토해야 합니다.</p><p>각 조건은 1,000회 모의 계산했습니다. 실제 수익을 보장하지 않으며 최종 판단은 PB와 고객이 함께 합니다.</p></section>
+
+      <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <h2 id="item-2">2. 지금과 목표</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">지표</th>
+                <th scope="col">지금 값</th>
+                <th scope="col">목표 값</th>
+                <th scope="col">재는 방법</th>
+                <th scope="col">점수</th>
+              </tr>
+            </thead>
+            <tbody><tr><td>고객 정보 입력</td><td>6개 항목</td><td>6개 항목</td><td>입력 폼 확인</td><td>구현</td></tr><tr><td>큰 지출 반영</td><td>지출 시점에 잔액 차감</td><td>성장 곡선과 확률 연동</td><td>지출 전후 비교</td><td>구현</td></tr><tr><td>추천 월 저축액</td><td>10명 모두 기준 충족</td><td>목표 달성 확률 70% 이상</td><td>추천액과 월 100원 감액 비교</td><td>10/10</td></tr><tr><td>월 50만 원 추가 저축</td><td>9명 상승 · 1명 유지</td><td>변화 확인</td><td>같은 목표로 전후 비교</td><td>상승 9명</td></tr><tr><td>추천액이 월급 이내인 고객</td><td>8명</td><td>10명</td><td>월급과 추천액 비교</td><td>8/10</td></tr><tr><td>상담 준비 시간</td><td>미측정</td><td>단축</td><td>같은 사례로 소요 시간 비교</td><td>미측정</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+        <h2 id="item-3">3. 로드맵</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">목표</th>
+                <th scope="col">확인할 것</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Day 2 · 주제와 에이전트</td>
+                <td>PB 상담 준비 에이전트와 주제 페이지</td>
+                <td class="status done">완료</td>
+              </tr>
+              <tr>
+                <td>Day 3 · 검수 단위로 나눠 맡기기</td>
+                <td>개발·리뷰·평가 담당의 역할</td>
+                <td class="status done">완료</td>
+              </tr>
+              <tr>
+                <td>Day 4 · 채점하고 고치기</td>
+                <td>평가 담당의 맞음·불일치 표</td>
+                <td class="status done">완료</td>
+              </tr>
+              <tr>
+                <td>Day 5 · GitHub에 올리고 발표 준비</td>
+                <td>앱·발표 화면 2장·검증표 배포 및 접속 확인</td>
+                <td class="status done">완료</td>
+              </tr>
+              <tr>
+                <td>Day 6 · 발표</td>
+                <td>발표</td>
+                <td class="status pending">예정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+        <h2 id="item-4">4. 막힌 것과 도움이 필요한 것</h2><p><b>Day 5에 한 일</b>　GitHub Pages에 앱과 발표 자료를 공개하고 가상 고객 10명의 검증 결과를 정리했습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">막힌 점</th>
+                <th scope="col">도움이 필요한 것</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>가상 고객 A·H의 추천 월 저축액이 월급을 초과합니다.</td><td>지출 시기와 예산을 바꿔 실행 가능한 대안을 재검증합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+        <h2 id="item-5">5. 결과물 링크</h2>
+        <ul>
+          <li><strong>GitHub 저장소</strong><br><a href="https://github.com/idohyeon0725-bit/pb-asset-planner">https://github.com/idohyeon0725-bit/pb-asset-planner</a></li><li><strong>공개 주소 · 현황판</strong><br><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/">https://idohyeon0725-bit.github.io/pb-asset-planner/</a></li><li><strong>결과 화면 · PB 상담 도구</strong><br><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/app/">https://idohyeon0725-bit.github.io/pb-asset-planner/app/</a></li><li><strong>발표 소개</strong><br><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/talk/intro.html">https://idohyeon0725-bit.github.io/pb-asset-planner/talk/intro.html</a></li><li><strong>검증 결과</strong><br><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/eval/score.html">https://idohyeon0725-bit.github.io/pb-asset-planner/eval/score.html</a></li><li><strong>가상 고객 입력값</strong><br><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/eval/cases.csv">https://idohyeon0725-bit.github.io/pb-asset-planner/eval/cases.csv</a></li><li><strong>발표 로드맵</strong><br><a href="https://idohyeon0725-bit.github.io/pb-asset-planner/talk/roadmap.html">https://idohyeon0725-bit.github.io/pb-asset-planner/talk/roadmap.html</a></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+        <h2 id="item-6">6. Day 4 평가</h2>
+        <p class="lead">내 테스트 1차 8/10, 2차 5/10 · 메일 1차 6/12, 2차 12/12, valid 7/8</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">점수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>내 테스트 1차</td>
+                <td class="num">8/10</td>
+              </tr>
+              <tr>
+                <td>내 테스트 2차</td>
+                <td class="num">5/10</td>
+              </tr>
+              <tr>
+                <td>메일 1차</td>
+                <td class="num">6/12</td>
+              </tr>
+              <tr>
+                <td>메일 2차</td>
+                <td class="num">12/12</td>
+              </tr>
+              <tr>
+                <td>valid</td>
+                <td class="num">7/8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>문서 담당 · PB 고객 상담 준비 에이전트 현황판</footer>
+</div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+    function selectTab(index, moveFocus) {
+      tabs.forEach(function (tab, i) {
+        var selected = i === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        tab.classList.toggle('is-active', selected);
+      });
+      panels.forEach(function (panel, i) {
+        panel.hidden = i !== index;
+      });
+      if (moveFocus) {
+        tabs[index].focus();
+      }
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        selectTab(index);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+          next = (index + 1) % tabs.length;
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+          next = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === 'Home') {
+          next = 0;
+        } else if (event.key === 'End') {
+          next = tabs.length - 1;
+        }
+        if (next !== null) {
+          event.preventDefault();
+          selectTab(next, true);
+        }
+      });
+    });
+
+    selectTab(0);
+  })();
+</script>
+</body>
+</html>
